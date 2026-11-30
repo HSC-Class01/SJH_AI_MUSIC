@@ -1,8 +1,8 @@
 "use client";
 
-import { ChangeEvent, useMemo, useState } from "react";
+import { ChangeEvent, useEffect, useMemo, useState } from "react";
 
-type Tab = "overview" | "research" | "literature" | "design" | "analysis" | "agent";
+type Tab = "overview" | "research" | "literature" | "design" | "analysis" | "publicdata" | "agent";
 type Row = { condition: string; preference: number; satisfaction: number; immersion: number; rewatch: number };
 type Stats = { n: number; preference: number; satisfaction: number; immersion: number; rewatch: number };
 
@@ -12,6 +12,7 @@ const nav: { id: Tab; label: string; icon: string }[] = [
   { id: "literature", label: "선행연구", icon: "▤" },
   { id: "design", label: "연구 설계", icon: "⌘" },
   { id: "analysis", label: "데이터 분석", icon: "▥" },
+  { id: "publicdata", label: "공공데이터", icon: "▦" },
   { id: "agent", label: "AI 분석 에이전트", icon: "✳" },
 ];
 
@@ -117,6 +118,7 @@ export default function Dashboard() {
           {active === "literature" && <Literature />}
           {active === "design" && <Design />}
           {active === "analysis" && <Analysis rows={rows} stats={stats} conditions={conditions} fileName={fileName} error={error} onFile={handleFile} onTemplate={downloadTemplate} />}
+          {active === "publicdata" && <PublicData />}
           {active === "agent" && <Agent question={question} setQuestion={setQuestion} answer={answer} rows={rows.length} />}
           <footer className="footer"><span>SONORA RESEARCH STUDIO</span><span>실제 조사 데이터가 확인된 경우에만 연구 결과를 표시합니다.</span></footer>
         </div>
@@ -185,6 +187,90 @@ function Analysis({ rows, stats, conditions, fileName, error, onFile, onTemplate
     <div className="upload-panel"><div className="upload-icon">⇧</div><div className="upload-copy"><h3>설문 데이터 업로드</h3><p>CSV 파일을 선택하면 브라우저에서 기본 형식과 점수 범위를 확인합니다. 파일은 서버로 전송되지 않습니다.</p><div className="upload-actions"><label className="primary-button file-button">CSV 파일 선택<input type="file" accept=".csv,text/csv" onChange={onFile} /></label><button className="secondary-button" onClick={onTemplate}>CSV 형식 예시 받기 ↓</button></div>{fileName && <div className="file-success">✓ {fileName} · 업로드 완료</div>}{error && <div className="error-message">{error}</div>}</div><div className="upload-format"><span>REQUIRED COLUMNS</span><code>condition</code><code>preference</code><code>satisfaction</code><code>immersion</code><code>rewatch</code></div></div>
     {rows.length===0 ? <div className="empty-analysis"><div className="empty-visual"><span>▥</span><i /><i /><i /><i /><i /></div><h3>분석할 데이터가 아직 없습니다</h3><p>익명화된 설문 CSV를 업로드하면 이 영역에 조건별 응답 수, 평균 점수 및 비교 그래프가 표시됩니다.</p><span className="tag tag-amber">WAITING FOR REAL DATA</span></div> :
     <><div className="analysis-ready"><span className="status-dot" />{rows.length}개 응답 데이터 분석 가능</div><div className="metric-grid">{measures.map((m)=><Metric key={m.key} label={m.label} value={conditions.length?Math.max(...conditions.map(c=>stats[c][m.key])).toFixed(2):"—"} unit="/ 5" detail="조건별 평균 중 최댓값" icon="▥" />)}</div><div className="panel"><div className="panel-heading"><div><div className="eyebrow">GROUP COMPARISON</div><h3>조건별 평균 점수</h3></div><span className="tag tag-green">DESCRIPTIVE STATS</span></div><div className="chart-legend">{conditions.map((c,i)=><span key={c}><i className={i===0?"legend-violet":"legend-teal"} />{c}</span>)}</div>{measures.map(m=><div className="bar-group" key={m.key}><div className="bar-title"><b>{m.label}</b><span>{conditions.map(c=>`${c} ${stats[c][m.key].toFixed(2)}`).join(" · ")}</span></div>{conditions.map((c,i)=><div className="bar-track" key={c}><div className={i===0?"bar-fill violet-fill":"bar-fill teal-fill"} style={{width:`${stats[c][m.key]/5*100}%`}} /></div>)}</div>)}<p className="chart-footnote">기술통계 평균만 표시합니다. 통계적 유의성·효과크기는 별도 검정 전까지 제시하지 않습니다.</p></div><div className="panel"><div className="eyebrow">GROUP SUMMARY</div><h3>조건별 요약</h3><div className="table-wrap"><table><thead><tr><th>조건</th><th>응답 수</th><th>선호도</th><th>만족도</th><th>몰입도</th><th>재청취</th></tr></thead><tbody>{conditions.map(c=><tr key={c}><td>{c}</td><td>{stats[c].n}</td><td>{stats[c].preference.toFixed(2)}</td><td>{stats[c].satisfaction.toFixed(2)}</td><td>{stats[c].immersion.toFixed(2)}</td><td>{stats[c].rewatch.toFixed(2)}</td></tr>)}</tbody></table></div></div></>}
+  </>;
+}
+
+
+
+type PublicRecord = Record<string, unknown>;
+type PublicSnapshot = {
+  status?: string;
+  source?: string;
+  sourceUrl?: string;
+  datasetName?: string;
+  fetchedAt?: string | null;
+  totalCount?: number;
+  records?: PublicRecord[];
+  message?: string;
+};
+
+function PublicData() {
+  const [snapshot, setSnapshot] = useState<PublicSnapshot | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
+  async function loadSnapshot() {
+    setLoading(true);
+    setLoadError("");
+    try {
+      const response = await fetch("/data/public-data.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("저장된 공공데이터 파일을 불러오지 못했습니다.");
+      setSnapshot(await response.json() as PublicSnapshot);
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "데이터를 불러오지 못했습니다.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { void loadSnapshot(); }, []);
+
+  const records = snapshot?.records ?? [];
+  const displayFields = useMemo(() => {
+    const blocked = /주소|소재지|전화|연락처|대표자|성명|주민|상세주소/i;
+    const keys = Array.from(new Set(records.flatMap((record) => Object.keys(record))));
+    return keys.filter((key) => !blocked.test(key)).slice(0, 6);
+  }, [records]);
+
+  return <>
+    <PageHeading eyebrow="PUBLIC DATA API / 07" title="공공데이터 연동 센터" description="공공데이터포털 Open API에서 수집한 음악산업 데이터를 확인합니다. API 원자료는 청취자 개인의 음악 선호도와 구분해 표시합니다." />
+    <div className="public-api-hero">
+      <div>
+        <div className="eyebrow">DATA.GO.KR · OPEN API</div>
+        <h2>온라인 음악서비스 산업 현황</h2>
+        <p>행정안전부의 온라인음악서비스제공업 인허가 데이터를 GitHub Actions로 수집해 저장소의 JSON 스냅샷으로 제공합니다.</p>
+        <a href="https://www.data.go.kr/data/15154879/openapi.do" target="_blank" rel="noreferrer">API 상세정보 및 활용 신청 ↗</a>
+      </div>
+      <span className="tag tag-violet">REST · JSON</span>
+    </div>
+    <div className="public-data-metrics">
+      <Metric label="수집 레코드" value={snapshot?.status === "ready" ? String(snapshot.totalCount ?? records.length) : "—"} unit="건" detail={snapshot?.status === "ready" ? "API 응답 기준" : "API 인증키 설정 대기"} icon="▦" />
+      <Metric label="데이터 상태" value={snapshot?.status === "ready" ? "연결됨" : "준비 중"} unit="" detail={snapshot?.status === "ready" ? "최근 수집 스냅샷 있음" : "인증키 등록 후 수집"} icon="◉" />
+      <Metric label="수집 방식" value="자동" unit="" detail="GitHub Actions" icon="↻" />
+      <Metric label="선호도 데이터" value="별도" unit="" detail="설문 응답으로만 분석" icon="◎" />
+    </div>
+    <div className="panel public-data-panel">
+      <div className="panel-heading">
+        <div><div className="eyebrow">LATEST SNAPSHOT</div><h3>공공 API 수집 데이터</h3></div>
+        <button className="secondary-button" onClick={() => void loadSnapshot()} disabled={loading}>새로고침</button>
+      </div>
+      {loading ? <p className="public-empty">저장된 데이터 확인 중...</p> :
+        loadError ? <p className="error-message">{loadError}</p> :
+        snapshot?.status !== "ready" || records.length === 0 ?
+          <div className="public-empty">
+            <span className="tag tag-amber">API KEY NOT CONFIGURED</span>
+            <h3>공공데이터 수집을 준비하고 있습니다.</h3>
+            <p>{snapshot?.message ?? "GitHub 저장소의 Settings → Secrets and variables → Actions에서 DATA_GO_KR_SERVICE_KEY를 등록한 뒤 Update public data 워크플로를 실행하세요."}</p>
+            <a href="https://github.com/HSC-Class01/SJH_AI_MUSIC/actions/workflows/update-public-data.yml" target="_blank" rel="noreferrer">GitHub Actions 열기 ↗</a>
+          </div> :
+          <>
+            <div className="public-meta"><span>총 {snapshot.totalCount ?? records.length}건</span><span>마지막 수집: {snapshot.fetchedAt ? new Date(snapshot.fetchedAt).toLocaleString("ko-KR") : "정보 없음"}</span></div>
+            <div className="table-wrap"><table><thead><tr>{displayFields.map((field) => <th key={field}>{field}</th>)}</tr></thead><tbody>{records.slice(0, 30).map((record, index) => <tr key={index}>{displayFields.map((field) => <td key={field}>{String(record[field] ?? "—")}</td>)}</tr>)}</tbody></table></div>
+            <p className="chart-footnote">화면에는 최대 30개 행을 표시합니다. 주소·연락처 등은 화면 표시에서 제외합니다. 전체 원본은 저장소의 public/data/public-data.json에서 확인할 수 있습니다.</p>
+          </>
+      }
+    </div>
+    <div className="notice-box"><span>ⓘ</span><p>이 데이터는 온라인 음악서비스 사업자 인허가 현황입니다. 개인별 청취 이력, 취향, 선호도 점수를 포함하지 않으므로 연구의 종속변수로 사용하지 않습니다. 데이터 기준일과 API 갱신 주기를 확인해 해석해야 합니다.</p></div>
   </>;
 }
 
