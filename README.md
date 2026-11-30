@@ -37,3 +37,22 @@ AI표시,4,4,3,4
 
 ## 참고 문서
 기존 `research/`, `literature/`, `survey/`, `analysis/`, `agent/`, `results/`, `references/` 문서는 유지합니다.
+
+
+## 공공데이터포털 API 연동
+
+현재 연동 대상으로 선정한 API는 [행정안전부_문화_온라인음악서비스제공업 조회서비스](https://www.data.go.kr/data/15154879/openapi.do)입니다. 온라인 음악서비스 제공업의 인허가 및 영업 현황을 제공하며, 개인별 음악 선호도 데이터는 아닙니다.
+
+### 인증키 설정
+1. 공공데이터포털에서 위 API의 활용 신청을 진행합니다.
+2. 발급된 일반 인증키(Decoding)를 복사합니다.
+3. GitHub 저장소의 **Settings → Secrets and variables → Actions → New repository secret**에서 이름을 `DATA_GO_KR_SERVICE_KEY`로 지정하고 키를 값으로 등록합니다.
+4. **Actions → Update public music data → Run workflow**를 실행합니다.
+
+키를 코드, 공개 JSON, 커밋 또는 대화에 붙여넣지 마세요. 로컬 실행 시에는 환경변수 `DATA_GO_KR_SERVICE_KEY`를 설정한 뒤 `python -m pip install requests`와 `python scripts/fetch_public_data.py`를 실행할 수 있습니다.
+
+### 자동 수집
+GitHub Actions가 매일 API를 호출하고 변경된 결과를 `public/data/public-data.json`에 저장합니다. 인증키가 없으면 수집을 건너뛰며 대시보드는 '준비 중'으로 표시합니다. API 오류가 발생하면 워크플로가 실패하고 기존 데이터는 보존됩니다.
+
+### 데이터 해석 범위
+이 API는 온라인 음악서비스 사업자 인허가 현황을 제공하며, 청취자의 개인별 취향이나 음악 선호도 점수를 제공하지 않습니다. 산업 현황 데이터와 설문 기반 선호도 분석을 별도 영역으로 구분합니다.
