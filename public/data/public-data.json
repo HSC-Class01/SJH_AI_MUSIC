@@ -1,0 +1,10 @@
+{
+  "status": "not_configured",
+  "source": "data.go.kr",
+  "sourceUrl": "https://www.data.go.kr/data/15154879/openapi.do",
+  "datasetName": "행정안전부_문화_온라인음악서비스제공업 조회서비스",
+  "fetchedAt": null,
+  "totalCount": 0,
+  "records": [],
+  "message": "아직 공공데이터포털 인증키가 등록되지 않았습니다. DATA_GO_KR_SERVICE_KEY를 GitHub Actions Secret에 등록한 후 워크플로를 실행하세요."
+}
