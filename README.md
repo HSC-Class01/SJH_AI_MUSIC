@@ -43,6 +43,13 @@ npm run dev
 - 실시간 뉴스 수집 및 외부 생성형 AI API 호출은 현재 연결되어 있지 않습니다. 대시보드의 분석 답변은 등록 자료를 바탕으로 한 규칙 기반 요약입니다.
 - 허구의 데이터나 자체 설문 결과를 실제 결과처럼 제시하지 않습니다.
 
+## 공개 출처 및 자동 갱신
+
+- 대시보드의 핵심 선행연구와 공개 산업 조사 출처는 화면에 원문 링크와 함께 수록됩니다.
+- `scripts/fetch_crossref_literature.py`는 Crossref 공개 API에서 AI 음악 관련 논문 서지정보와 공개 초록을 수집합니다. 초록은 연구 결과의 독립 검증으로 취급하지 않으며, 표본 수·통계 수치는 임의로 생성하지 않습니다.
+- `.github/workflows/refresh-literature.yml`은 매주 월요일(UTC)과 수동 실행, 수집기/워크플로 변경 시 자료 스냅샷을 갱신합니다.
+- 자동 수집된 자료는 `public/data/literature.json`에 저장되고 대시보드 자료 목록에 반영됩니다.
+
 ## 공개 출처
 국내 KCI 연구는 [literature/kci_papers.md](literature/kci_papers.md), 해외 연구 후보와 확인 상태는 [literature/overseas_papers.md](literature/overseas_papers.md), 참고문헌 목록은 [references/README.md](references/README.md)를 확인하세요.
 
