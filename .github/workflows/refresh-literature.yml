@@ -1,6 +1,11 @@
 name: Refresh Public Research Metadata
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_crossref_literature.py"
+      - ".github/workflows/refresh-literature.yml"
   schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch:
