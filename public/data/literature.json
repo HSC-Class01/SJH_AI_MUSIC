@@ -1,19 +1,7 @@
 {
-  "updatedAt": "2026-12-07T00:29:27+00:00",
+  "updatedAt": "2026-12-07T00:30:45+00:00",
   "source": "Crossref REST API",
   "records": [
-    {
-      "title": "Sonic Hauntology as Recollections of Place – Beyond AI-generated Music",
-      "type": "연구논문",
-      "year": "2026",
-      "publisher": "Contemporary Music Review · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: David Canter. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "초록이 공개 메타데이터에 포함되지 않았습니다. 연구 결과·표본·통계는 원문 확인이 필요합니다.",
-      "url": "https://doi.org/10.1080/07494467.2026.2702315",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.1080/07494467.2026.2702315"
-    },
     {
       "title": "From perceptual rule transformation to listener attribution judgments: a blind-listening experiment on AI-generated, human–AI collaborative, and human-composed music",
       "type": "연구논문",
@@ -21,58 +9,10 @@
       "publisher": "Frontiers in Psychology · Crossref",
       "tags": "자동수집,공개 문헌,AI 음악",
       "summary": "Crossref 공개 서지 메타데이터. 저자: Junsong Chang, Yueqi Jing. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): This study examines listeners’ creator attribution judgments and aesthetic evaluations of AI-generated, human–AI collaborative, and human-composed music under blind-listening conditions. Within a framework of personal compositional style modeling, compositional experience was transformed into executable sampling constraints through natural-language interaction. This process is conceptualized in the present study as “perceptual rule transformation” and was used to generate 18 melodic excerpts. Seventy-one participants with music training completed tasks involving creator attribution judgment, attribution confidence rating, and aesthetic evaluation. The results partially supported H1: a statistically significant but very small association was observed between the actual compositional condition and listeners’ attribution judgments, χ 2 (4) = 23.076, p &lt; 0.001, Cramér’s V = 0.095. Attribu",
+      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): This study examines listeners’ creator attribution judgments and aesthetic evaluations of AI-generated, human–AI collaborative, and human-composed music under blind-listening conditions. Within a framework of personal compositional style modeling, compositional experience was transformed into executable sampling constraints through natural-language interaction. This process is conceptualized in the present study as “perceptual rule transformation” and was used to generate 18 melodic excerpts. Seventy-one participants with music training completed tasks involving creator attribution judgment, a",
       "url": "https://doi.org/10.3389/fpsyg.2026.1903971",
       "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
       "doi": "10.3389/fpsyg.2026.1903971"
-    },
-    {
-      "title": "Challenges and Cultural Resistance in Parikesit’s AI-Generated Music Content",
-      "type": "연구논문",
-      "year": "2026",
-      "publisher": "Jurnal Sosial Humaniora · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Eka Dian Savitri. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): This article examines the entanglement of artificial intelligence (AI) and popular digital culture through a case study of the music video “Preman Anggaran” by the band Parikesit. The video features an AI generated female figure, modestly veiled yet styled in casual, tomboyish attire, performing socially charged rap-punk lyrics that critique political corruption and class inequality. Employing Norman Fairclough’s model of Critical Discourse Analysis (CDA) in conjunction with theoretical insights from Cultural Studies, this study interrogates the ideological, representational, and resistant dimensions embedded in both the textual and visual content. The analysis reveals how confrontational lexical choices, oppositional semantics, and direct narrative structures function as linguistic strategies of symbolic resistance. The production process, which relies on AI generated aesthetics, subver",
-      "url": "https://doi.org/10.12962/j.24433527.v19i1.12962",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.12962/j.24433527.v19i1.12962"
-    },
-    {
-      "title": "Artificial Intelligence in Music Education",
-      "type": "연구논문",
-      "year": "2026",
-      "publisher": "The Oxford Handbook of Artificial Intelligence in Music Education · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Frank Abrahams. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): Abstract Music education exists at the intersection of philosophy, psychology, and praxis, and the emergence of artificial intelligence (AI) has introduced both opportunities and challenges in these domains. This chapter examines the integration of AI in music education, analyzing its influence on pedagogical approaches, cognitive development, and the evolving role of educators. Historically, technological advancements in music, from the phonograph to synthesizers, have faced skepticism yet ultimately expanded musical accessibility and innovation. Similarly, AI in music education requires careful implementation to ensure it complements rather than replaces traditional methodologies. This chapter explores AI’s alignment with major educational philosophies, including John Dewey’s experiential learning, Lev Vygotsky’s scaffolding, and David Elliott’s praxial music education. Psychologists, ",
-      "url": "https://doi.org/10.1093/9780197824818.003.0042",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.1093/9780197824818.003.0042"
-    },
-    {
-      "title": "Artificial Intelligence and Music: The Right to an Artificial Intelligence-Generated Music",
-      "type": "연구논문",
-      "year": "2026",
-      "publisher": "Elsevier BV · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Miebaka Jenewari. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): The rapid increase in the use of Artificial Intelligence (AI) tools by creators has exposed significant gaps in existing copyright frameworks across multiple jurisdictions. This article examines the ownership of AI-generated music under the laws of the United States, the United Kingdom, the European Union, and Nigeria, with particular focus on the unresolved questions of authorship, voice cloning, and royalty entitlement that current legislation does not expressly address. Using a comparative doctrinal approach, the article analyses how each jurisdiction's treatment of human authorship as a prerequisite for copyright protection applies or fails to apply to music generated wholly or partially by AI systems. The article challenges the prevailing view in Nigerian legal scholarship that AI involvement in the creative process necessarily negates copyright protection, arguing instead that a co",
-      "url": "https://doi.org/10.2139/ssrn.6873299",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.2139/ssrn.6873299"
-    },
-    {
-      "title": "Application of Artificial Intelligence in Music Emotion Recognition",
-      "type": "연구논문",
-      "year": "2026",
-      "publisher": "2026 25th International Symposium INFOTEH-JAHORINA (INFOTEH) · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Veselinka Calasan, Stevan Cakic, Nela Milosevic, Tomo Popovic. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "초록이 공개 메타데이터에 포함되지 않았습니다. 연구 결과·표본·통계는 원문 확인이 필요합니다.",
-      "url": "https://doi.org/10.1109/infoteh68759.2026.11477688",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.1109/infoteh68759.2026.11477688"
     },
     {
       "title": "A Study on the Fairness Perception and Consumption Intention of Audience according to the Copyright Attribution Method of AI Generated Music",
@@ -87,78 +27,6 @@
       "doi": "10.55387/jci.2025.08.01.46"
     },
     {
-      "title": "The fusion of musical emotion recognition and artificial intelligence in music education",
-      "type": "연구논문",
-      "year": "2025",
-      "publisher": "Art and Performance Letters · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: 저자 정보 미확인. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "초록이 공개 메타데이터에 포함되지 않았습니다. 연구 결과·표본·통계는 원문 확인이 필요합니다.",
-      "url": "https://doi.org/10.23977/artpl.2025.060106",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.23977/artpl.2025.060106"
-    },
-    {
-      "title": "Suno AI: Opportunities and Challenges of AI-Generated Music and Lyrics in Secondary Music Education",
-      "type": "연구논문",
-      "year": "2025",
-      "publisher": "Institute of Electrical and Electronics Engineers (IEEE) · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Wan Chong Choi, Chi In Chang. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): This study examined how secondary music teachers used Suno AI to generate music and lyrics in regular classes and to produce a Grade 12 graduation song. Five in-service teachers in Macao taught with free-tier accounts on iPads and laptops; after instruction, we conducted semi-structured interviews and used inductive thematic analysis. For RQ1 (implementation patterns), teachers positioned Suno AI as a co-creator within the Student-AI Iterative Model: Generate-Review-Regenerate-Finalize (PGRRF) workflow. Groups wrote or refined prompts and lyrics, compared A/B variants, and iterated until a workable version emerged; some classes added live instruments or student-written sections to the AI track. For RQ2 (opportunities), teachers reported higher motivation and participation, lower entry barriers for students without notation skills, support for differentiation by genre, role, pace, and lan",
-      "url": "https://doi.org/10.36227/techrxiv.175756648.80424738/v1",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.36227/techrxiv.175756648.80424738/v1"
-    },
-    {
-      "title": "Suno AI: Advancing AI-Generated Music with Deep Learning",
-      "type": "연구논문",
-      "year": "2025",
-      "publisher": "Institute of Electrical and Electronics Engineers (IEEE) · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Suhailudheen P M, Ms Sheena Km. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): Artificial Intelligence (AI) has quickly revolutionized the music industry landscape by offering new and innovative methods for music production, composition, and sound design. A case in point is Suno AI, which utilizes advanced deep learning algorithms to automate and enhance music creation. This essay explores the main technologies of Suno AI, including Generative Adversarial Networks (GANs), Transformer-based models, and Reinforcement Learning (RL), and delves into its widespread applications in music production, business, and entertainment. The issue of challenges for AI music, especially ethical and legal issues, is thoroughly examined, along with analysis of the future direction of AI in creative industries. The article also mentions possible partnerships between human creators and AI, looking forward to a time when machine and human creativity will be complementary.",
-      "url": "https://doi.org/10.36227/techrxiv.174417453.33743994/v1",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.36227/techrxiv.174417453.33743994/v1"
-    },
-    {
-      "title": "RETHINKING MUSICAL CREATIVITY: THE ETHICAL AND ARTISTIC CHALLENGES OF AI-GENERATED MUSIC",
-      "type": "연구논문",
-      "year": "2025",
-      "publisher": "Society for Artistic Research · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Angelina Tarlovskaia. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): As artificial intelligence continues to advance, its role in the creation of music has raised profound questions regarding the nature of authorship and the ethical implications of algorithmic composition. Exploration of a fast-evolving relationship between music and AI broadens researches` horizons on the transformation of creative processes and the challenges it presents to traditional creativity. Delving deeper into the ethical considerations surrounding the ownership, originality, and emotional authenticity of machine-created music plays an important role in the understanding of modern music industry and helps to navigate creative development in today’s reality. Ongoing ethical aspects of AI presence in music and creative industry show the importance and actuality of this topic. This paper aims to provoke a deeper understanding of how AI is reshaping musical creativity and to encourag",
-      "url": "https://doi.org/10.22501/rc.3750905",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.22501/rc.3750905"
-    },
-    {
-      "title": "Music Royalties in the Age of AI: Paying Artists for AI-Generated Songs",
-      "type": "연구논문",
-      "year": "2025",
-      "publisher": "Elsevier BV · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Dorien Herremans. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): The “Illiac Suite” is considered the first piece of music to be composed by an electronic computer. Lejaren Hiller, a professor and composer at the University of Illinois Urbana-Champaign, painstakingly programmed the school’s pioneering computer, the Illiac I, to generate four movements based on algorithmic probabilities. That was in 1956.<br><br> Today, with the rise of computing power and generative AI (genAI) technology, it is possible to generate music in your web browser through text prompts alone, all in a matter of seconds. New genAI models such as Suno and Udio can create impressive pieces, with polished melodies, harmonies and rhythms, as well as professionally mastered timbres. However, unlike the Illiac I, these models are trained using pre-existing music written by human hands. Therefore, this newfound ability to generate commercially viable music requires us to rethink how ",
-      "url": "https://doi.org/10.2139/ssrn.5492006",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.2139/ssrn.5492006"
-    },
-    {
-      "title": "Forget AI-generated music, this music was composed using DNA sequences",
-      "type": "연구논문",
-      "year": "2025",
-      "publisher": "The Conversation Media Group Ltd · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Mark Temple. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "초록이 공개 메타데이터에 포함되지 않았습니다. 연구 결과·표본·통계는 원문 확인이 필요합니다.",
-      "url": "https://doi.org/10.64628/aa.4n7ueaggp",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.64628/aa.4n7ueaggp"
-    },
-    {
       "title": "AI Tool Utilization and Audience Response in the Creator Economy: Focus on Huntrix Golden's AI-Generated Dokdo Music",
       "type": "연구논문",
       "year": "2025",
@@ -169,18 +37,6 @@
       "url": "https://doi.org/10.29056/jdmct.2025.12.01",
       "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
       "doi": "10.29056/jdmct.2025.12.01"
-    },
-    {
-      "title": "Protecting Human Creativity in AI-Generated Music with the Introduction of an AI-Royalty Fund",
-      "type": "연구논문",
-      "year": "2024",
-      "publisher": "Elsevier BV · Crossref",
-      "tags": "자동수집,공개 문헌,AI 음악",
-      "summary": "Crossref 공개 서지 메타데이터. 저자: Sabine Jacques, Mathew Flynn. 초록은 공개된 경우에만 표시합니다.",
-      "finding": "초록이 공개 메타데이터에 포함되지 않았습니다. 연구 결과·표본·통계는 원문 확인이 필요합니다.",
-      "url": "https://doi.org/10.2139/ssrn.4950692",
-      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
-      "doi": "10.2139/ssrn.4950692"
     }
   ]
 }
