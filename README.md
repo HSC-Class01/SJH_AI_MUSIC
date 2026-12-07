@@ -1,6 +1,9 @@
 # SONAR AI — 음악 선호도 분석 에이전트
 
-AI 활용 표시 여부에 따른 음악 선호도와 대중 인식의 차이를 **공개 연구논문, 기관 보고서, 공개 산업 조사 및 뉴스 근거**로 탐색하는 Next.js 대시보드입니다.
+[![Open Dashboard](https://img.shields.io/badge/SONAR_AI-대시보드_열기-2ea44f?style=for-the-badge)](https://hsc-class01.github.io/SJH_AI_MUSIC/)
+
+> **[🌐 공개 대시보드 바로가기](https://hsc-class01.github.io/SJH_AI_MUSIC/)**  
+> AI 활용 표시 여부에 따른 음악 선호도와 대중 인식의 차이를 **공개 연구논문, 기관 보고서, 공개 산업 조사 및 뉴스 근거**로 탐색하는 Next.js 대시보드입니다.
 
 > 본 프로젝트는 직접 설문을 실시하거나 자체 응답 데이터를 수집하지 않습니다. 등록된 공개 자료를 비교·종합하는 연구 보조 프로토타입입니다.
 
