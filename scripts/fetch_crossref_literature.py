@@ -69,8 +69,12 @@ def convert(item):
     lower = title.lower()
     if not any(term in lower for term in AI_TERMS):
         return None
+    if any(term in lower for term in ("music education", "emotion recognition", "royalties", "dna sequences", "hauntology", "deep learning")):
+        return None
+    if not any(term in lower for term in ("listener", "audience", "preference", "perception", "attitude", "label", "disclosure", "attribution", "consumption intention", "response", "authenticity", "enjoyment", "willingness", "evaluation", "acceptance", "devalue", "fairness")):
+        return None
     doi = clean_text(item.get("DOI", ""))
-    abstract = clean_text(item.get("abstract", ""))[:900]
+    abstract = clean_text(item.get("abstract", ""))[:600]
     authors = item.get("author", [])
     author_names = []
     for author in authors[:5]:
