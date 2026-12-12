@@ -2,7 +2,7 @@ export type MusicSource = { title:string; type:string; year:string; publisher:st
 
 type EvidenceKind = "direct-preference" | "label-disclosure" | "listening-intention" | "acceptance-rejection" | "attitude-risk" | "general-awareness" | "metadata-only";
 
-const norm=(v:string)=>v.toLocaleLowerCase().replace(/[\\s·–—-]/g,"");
+const norm=(v:string)=>v.toLocaleLowerCase().replace(/[\s·–—-]/g,"");
 const allText=(s:MusicSource)=>[s.title,s.tags,s.summary,s.finding].join(" ");
 const has=(text:string,terms:string[])=>terms.some(term=>norm(text).includes(norm(term)));
 const patterns:Record<EvidenceKind,string[]> = {
@@ -31,7 +31,7 @@ function relevance(question:string,s:MusicSource){
   if(kinds.includes("direct-preference")) score+=2;
   return score;
 }
-const resultLine=(s:MusicSource)=>`• ${s.publisher} (${s.year}) — ${s.finding} ${s.sample?("| 표본/범위: "+s.sample):""} | 출처: ${s.url}`;
+const resultLine=(s:MusicSource)=>"• "+s.publisher+" ("+s.year+") — "+s.finding+" "+(s.sample?("| 표본/범위: "+s.sample):"")+" | 출처: "+s.url;
 
 export function analyzeMusicQuestion(question:string,records:MusicSource[]){
   const q=question.trim();
@@ -43,7 +43,7 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
   const label=records.filter(s=>classify(s).includes("label-disclosure")&&!classify(s).includes("metadata-only"));
   const listen=records.filter(s=>classify(s).includes("listening-intention"));
   const accept=records.filter(s=>classify(s).includes("acceptance-rejection"));
-  const measured=direct.filter(s=>/\\d+(?:\\.\\d+)?\\s*\\/\\s*5/.test(s.finding));
+  const measured=direct.filter(s=>/\d+(?:\.\d+)?\s*\/\s*5/.test(s.finding));
   const lines=[
     "분석 대상: 사람들의 AI 음악 선호도 및 AI 제작 표시와의 관계",
     "질문: "+q,
@@ -71,5 +71,5 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
     "",
     "근거 연결: 아래 관련 자료 링크에서 원문 또는 공개 초록을 확인할 수 있습니다. 이 모듈은 저장된 공개 근거를 검색·분류·종합하는 문헌 분석 에이전트이며, 원문에 없는 통계·효과크기·인과관계를 생성하지 않습니다."
   );
-  return {sources:relevant,result:lines.join("\\n")};
+  return {sources:relevant,result:lines.join("\n")};
 }
