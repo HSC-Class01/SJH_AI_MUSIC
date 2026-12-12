@@ -110,7 +110,7 @@ ${JSON.stringify(sources)}`;
       const candidate = data.candidates?.[0];
       const result = (candidate?.content?.parts || [])
         .map((part) => part.text || "")
-        .join("\\n")
+        .join("\n")
         .trim();
       if (!result) {
         const finishReason = candidate?.finishReason || "unknown";
