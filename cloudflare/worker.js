@@ -80,12 +80,17 @@ ${JSON.stringify(sources)}`;
       );
 
       if (!response.ok) {
+        let apiDetail = "";
+        try {
+          const errorBody = await response.json();
+          apiDetail = String(errorBody.error?.message || errorBody.error?.status || "").slice(0, 700);
+        } catch {}
         const status = response.status;
         const message = status === 429
-          ? "Gemini API 사용량 한도에 도달했습니다. 잠시 후 다시 시도해 주세요."
+          ? "Gemini API 사용량 한도(429): " + (apiDetail || "잠시 후 다시 시도해 주세요.")
           : status === 401 || status === 403
-          ? "Gemini API 키를 확인해 주세요. 키가 유효하지 않거나 API 권한이 없을 수 있습니다."
-          : "Gemini API 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+          ? "Gemini API 키 또는 권한 오류(" + status + "): " + (apiDetail || "키와 API 권한을 확인해 주세요.")
+          : "Gemini API 오류(" + status + "): " + (apiDetail || "오류 상세를 제공하지 않았습니다.");
         return Response.json({ error: message }, { status: 502, headers });
       }
 
