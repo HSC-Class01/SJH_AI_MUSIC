@@ -64,22 +64,34 @@ export default {
 공개 자료:
 ${JSON.stringify(sources)}`;
 
-      const response = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY,
-          },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.2, maxOutputTokens: 1800 },
-          }),
-        }
-      );
+      const requestBody = JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: 1800 },
+      });
+      const models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+      let response;
+      let attemptedModel = models[0];
+      for (const model of models) {
+        attemptedModel = model;
+        response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": env.GEMINI_API_KEY,
+            },
+            body: requestBody,
+          }
+        );
+        if (response.ok) break;
+        // If this model is unavailable to the API key, try the alternate supported model.
+        if (response.status !== 404 && response.status !== 400) break;
+        const detail = await response.clone().text();
+        if (!/model.*(not found|unsupported|does not exist)|not supported for generatecontent/i.test(detail)) break;
+      }
 
-      if (!response.ok) {
+      if (!response || !response.ok) {
         let apiDetail = "";
         try {
           const errorBody = await response.json();
@@ -90,19 +102,23 @@ ${JSON.stringify(sources)}`;
           ? "Gemini API 사용량 한도(429): " + (apiDetail || "잠시 후 다시 시도해 주세요.")
           : status === 401 || status === 403
           ? "Gemini API 키 또는 권한 오류(" + status + "): " + (apiDetail || "키와 API 권한을 확인해 주세요.")
-          : "Gemini API 오류(" + status + "): " + (apiDetail || "오류 상세를 제공하지 않았습니다.");
+          : "Gemini API 오류(" + status + ", 모델 " + attemptedModel + "): " + (apiDetail || "오류 상세를 제공하지 않았습니다.");
         return Response.json({ error: message }, { status: 502, headers });
       }
 
       const data = await response.json();
-      const result = (data.candidates?.[0]?.content?.parts || [])
+      const candidate = data.candidates?.[0];
+      const result = (candidate?.content?.parts || [])
         .map((part) => part.text || "")
-        .join("")
+        .join("\\n")
         .trim();
       if (!result) {
-        return Response.json({ error: "Gemini가 분석 결과를 반환하지 않았습니다." }, { status: 502, headers });
+        const finishReason = candidate?.finishReason || "unknown";
+        const blockReason = data.promptFeedback?.blockReason;
+        const detail = blockReason ? "요청이 차단됨: " + blockReason : "응답 종료 사유: " + finishReason;
+        return Response.json({ error: "Gemini가 분석 문장을 생성하지 못했습니다. " + detail }, { status: 502, headers });
       }
-      return Response.json({ result }, { headers });
+      return Response.json({ result, model: attemptedModel }, { headers });
     } catch {
       return Response.json({ error: "요청을 처리하지 못했습니다. 입력 자료를 확인해 주세요." }, { status: 400, headers });
     }
