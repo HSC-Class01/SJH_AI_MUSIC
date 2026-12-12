@@ -67,13 +67,13 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  "2. 질문과 관련된 자료 범위",
  "저장된 공개 문헌·기관 조사 레코드 "+records.length+"건을 검색했습니다. 질문 관련 근거 "+related.length+"건을 우선 정렬했습니다."
  ];
- if(scoreEvidence.length){
-  lines.push("","2. 직접적인 점수형 선호 근거");
+ if(queryPreference&&scoreEvidence.length){
+  lines.push("","3. 직접적인 점수형 선호 근거");
   scoreEvidence.forEach(x=>lines.push(evidence(x.source)));
   const paired=scoreEvidence.filter(x=>x.parsed?.human!==null);
   if(paired.length)paired.forEach(x=>lines.push("같은 레코드에 기재된 점수 차이(AI−인간): "+((x.parsed!.ai-x.parsed!.human!).toFixed(2))+"점 / 5점 척도. 이는 해당 연구 보고값이며, 연구 간 통합 평균이 아닙니다."));
   else lines.push("현재 기록에서 AI 음악과 인간 음악의 점수가 한 연구 안에서 함께 확인되는 자료는 제한적입니다.");
- }else lines.push("","2. 직접적인 점수형 선호 근거","등록 자료에서 자동 추출 가능한 비교 점수를 확인하지 못했습니다. 선호도 수치를 임의로 계산하거나 만들어내지 않았습니다.");
+ }else if(queryPreference)lines.push("","3. 직접적인 점수형 선호 근거","등록 자료에서 자동 추출 가능한 비교 점수를 확인하지 못했습니다. 선호도 수치를 임의로 계산하거나 만들어내지 않았습니다.");
  const queryHasDisclosure=/표시|공개|label/i.test(q);
  const queryHasIntention=/청취|듣|의향/i.test(q);
  const queryHasAcceptance=/수용|거부|회피/i.test(q);
