@@ -47,7 +47,8 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  const intention=records.filter(s=>categories(s).includes("intention")&&!categories(s).includes("metadata"));
  const acceptance=records.filter(s=>categories(s).includes("acceptance")&&!categories(s).includes("metadata"));
  const risk=records.filter(s=>categories(s).includes("attitude")&&!categories(s).includes("metadata"));
- const scoreEvidence=preference.map(s=>({source:s,parsed:getNumericPreference(s)})).filter(x=>x.parsed);
+ const relatedUrls=new Set(related.map(s=>s.url));
+ const scoreEvidence=preference.filter(s=>relatedUrls.has(s.url)).map(s=>({source:s,parsed:getNumericPreference(s)})).filter(x=>x.parsed);
  const queryPreference=/선호|좋아|평가|비교/i.test(q);
  const queryDisclosure=/표시|공개|label/i.test(q);
  const queryListening=/청취|듣|의향/i.test(q);
@@ -103,5 +104,7 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  "• 초록·메타데이터만 있는 레코드는 구체적 통계의 근거로 사용하지 않습니다.",
  "• 이 에이전트는 GitHub Pages에서 실행되는 저장 자료 기반 검색·분류·근거 종합 모듈입니다. 실시간 뉴스 수집이나 외부 생성형 AI API 호출은 아직 하지 않습니다."
  );
- return{sources:related,result:lines.join("\n")};
+ let sectionNumber=0;
+ const numberedLines=lines.map(line=>line.replace(/^\\d+\\.\\s+/,match=>{sectionNumber+=1;return sectionNumber+". ";}));
+ return{sources:related,result:numberedLines.join("\n")};
 }
