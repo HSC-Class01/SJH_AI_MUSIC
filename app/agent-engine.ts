@@ -1,7 +1,7 @@
 export type MusicSource = { title:string; type:string; year:string; publisher:string; tags:string; summary:string; finding:string; url:string; sample?:string; doi?:string };
 
 type Category = "preference" | "disclosure" | "intention" | "acceptance" | "attitude" | "awareness" | "metadata";
-const normalize=(value:string)=>value.toLocaleLowerCase().replace(/[\\s·–—-]/g,"");
+const normalize=(value:string)=>value.toLocaleLowerCase().replace(/[\s·–—-]/g,"");
 const sourceText=(s:MusicSource)=>[s.title,s.tags,s.summary,s.finding].join(" ");
 const includesAny=(text:string,terms:string[])=>terms.some(term=>normalize(text).includes(normalize(term)));
 const categoryTerms:Record<Category,string[]>={
@@ -30,8 +30,8 @@ function rank(question:string,s:MusicSource){
 const evidence=(s:MusicSource)=>"• "+s.publisher+" ("+s.year+") — "+s.finding+(s.sample?" | 표본/범위: "+s.sample:"")+" | 출처: "+s.url;
 function getNumericPreference(s:MusicSource){
  const text=s.finding;
- const match=text.match(/(?:선호도|선호(?: 점수)?)\\s*(?:는|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*5/i);
- const human=text.match(/(?:인간(?: 제작)? 음악(?:의)? 선호도|human music preference)\\s*(?:는|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*5/i);
+ const match=text.match(/(?:선호도|선호(?: 점수)?)\s*(?:는|:)?\s*(\d+(?:\.\d+)?)\s*\/\s*5/i);
+ const human=text.match(/(?:인간(?: 제작)? 음악(?:의)? 선호도|human music preference)\s*(?:는|:)?\s*(\d+(?:\.\d+)?)\s*\/\s*5/i);
  return match?{ai:Number(match[1]),human:human?Number(human[1]):null}:null;
 }
 export function analyzeMusicQuestion(question:string,records:MusicSource[]){
@@ -87,5 +87,5 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  "• 초록·메타데이터만 있는 레코드는 구체적 통계의 근거로 사용하지 않습니다.",
  "• 이 에이전트는 GitHub Pages에서 실행되는 저장 자료 기반 검색·분류·근거 종합 모듈입니다. 실시간 뉴스 수집이나 외부 생성형 AI API 호출은 아직 하지 않습니다."
  );
- return{sources:related,result:lines.join("\\n")};
+ return{sources:related,result:lines.join("\n")};
 }
