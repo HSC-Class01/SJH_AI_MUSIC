@@ -23,6 +23,10 @@ function rank(question:string,s:MusicSource){
  if(q.includes("수용")||q.includes("거부"))score+=cats.includes("acceptance")?7:0;
  if(q.includes("위험")||q.includes("태도"))score+=cats.includes("attitude")?6:0;
  if(q.includes("인식")||q.includes("우려"))score+=cats.includes("awareness")?6:0;
+ const terms=question.toLocaleLowerCase().match(/[가-힣]{2,}|[a-z]{3,}/g)||[];
+ const ignored=["사람","사람들","음악","ai","대한","어떤","얼마나","연구","자료","분석"];
+ const overlap=[...new Set(terms.map(normalize).filter(t=>!ignored.includes(t)))].filter(t=>text.includes(t)).length;
+ if(score===0&&overlap>0)score=Math.min(5,overlap*2);
  if(cats.includes("metadata"))score-=4;
  if(cats.includes("preference"))score+=2;
  return score;
