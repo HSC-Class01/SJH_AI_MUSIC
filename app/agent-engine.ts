@@ -1,42 +1,68 @@
 export type MusicSource = { title:string; type:string; year:string; publisher:string; tags:string; summary:string; finding:string; url:string; sample?:string; doi?:string };
 
-const topics = [
-  { id:"preference", label:"사람들의 AI 음악 선호도", words:["선호","호감","좋아","취향","평가","liking","preference","prefer","enjoyment"] },
-  { id:"disclosure", label:"AI 활용 표시 여부", words:["표시","공개","출처","라벨","label","disclosure","인지","알게","ai-labelled","human-labelled"] },
-  { id:"human", label:"AI 음악과 인간 제작 음악 비교", words:["인간 제작","인간 작곡","human-composed","human-labelled","비교","차이","devalue"] },
-  { id:"experience", label:"실제 청취 경험과 수용", words:["청취","듣","수용","거부","추천","의향","listen","accept","willingness"] },
-  { id:"emotion", label:"감정·진정성에 따른 선호", words:["감정","진정성","몰입","감성","공감","emotion","authentic","resonance"] },
-  { id:"concern", label:"선호에 관련된 우려 요인", words:["우려","위험","불편","저작권","창의성","획일","risk","concern","copyright"] },
-];
+const normalize=(v:string)=>v.toLocaleLowerCase().replace(/[\\s·–—-]/g,"");
+const fullText=(s:MusicSource)=>normalize([s.title,s.tags,s.summary,s.finding,s.publisher].join(" "));
+const has=(text:string,terms:string[])=>terms.some(term=>text.includes(normalize(term)));
 
-const norm = (v:string) => v.toLocaleLowerCase().replace(/[\\s·–—-]/g,"");
-const textOf = (s:MusicSource) => norm([s.title,s.tags,s.summary,s.finding,s.publisher].join(" "));
-const containsAny = (text:string, words:string[]) => words.some(w=>text.includes(norm(w)));
+const preferenceTerms=["선호도","선호","liking","preference","prefer","평가"];
+const disclosureTerms=["ai 표시","ai-label","ai labelled","ai-labelled","표시 여부","출처 표기","ai 제작 표시","공개"];
+const humanComparisonTerms=["인간 음악","인간 작곡","human-composed","human-labelled","인간 제작 음악","비교"];
 
-export function analyzeMusicQuestion(question:string, records:MusicSource[]) {
-  const q=norm(question);
-  const detected=topics.filter(t=>containsAny(q,t.words));
-  // Preference is always central to this research; include AI disclosure and human-vs-AI
-  // comparison lenses unless the question explicitly focuses on a narrower related factor.
-  const chosen=detected.length
-    ? [...new Map([...detected,{id:"preference",label:"사람들의 AI 음악 선호도",words:topics[0].words}].map(t=>[t.id,t])).values()]
-    : [topics[0],topics[1],topics[2]];
-  const scored=records.map(source=>{
-    const content=textOf(source);
-    const score=chosen.reduce((sum,t)=>sum+(containsAny(content,t.words)?1:0),0);
+function extractNumericEvidence(source:MusicSource){
+  const text=source.finding;
+  const matches=text.match(/(?:\\d+(?:\\.\\d+)?\\s*\/\s*\\d+|\\d+(?:\\.\\d+)?\s*%|n\s*=\s*\\d+|표본\s*\\d+명)/gi);
+  return matches?.join(", ")||"요약에 직접 수치 없음";
+}
+
+export function analyzeMusicQuestion(question:string,records:MusicSource[]){
+  const q=normalize(question);
+  const disclosureFocus=has(q,disclosureTerms)||q.includes("표시");
+  const humanFocus=has(q,humanComparisonTerms)||q.includes("인간");
+  const preferenceFocus=has(q,preferenceTerms)||q.includes("사람");
+  const ranked=records.map(source=>{
+    const text=fullText(source);
+    let score=0;
+    if(has(text,preferenceTerms)) score+=3;
+    if(has(text,disclosureTerms)) score+=disclosureFocus?3:1;
+    if(has(text,humanComparisonTerms)) score+=humanFocus?3:1;
+    if(has(text,["청취 의향","수용","만족","거부","listen","acceptance"])) score+=2;
+    if(has(text,["선호도","선호"])) score+=2;
     return {source,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-  const relevant=scored.slice(0,8).map(x=>x.source);
-  if(!relevant.length) return {sources:[],result:"사람들의 AI 음악 선호도와 직접 연결되는 출처를 찾지 못했습니다. ‘AI 음악 선호’, ‘AI 활용 표시’, ‘인간 제작 음악 비교’처럼 질문을 구체화해 보세요."};
-  const counts=chosen.map(topic=>({label:topic.label,count:relevant.filter(s=>containsAny(textOf(s),topic.words)).length})).filter(x=>x.count>0);
-  const evidence=relevant.slice(0,6).map(s=>"• "+s.publisher+" ("+s.year+"): "+s.finding+(s.sample?" [표본/범위: "+s.sample+"]":"")).join("\\n");
-  const distinctions=[
-    "핵심 종속 개념은 사람들의 음악 선호도이며, AI 활용 표시 유무는 선호 평가가 달라지는지 살펴보는 비교 조건입니다.",
-    "AI 표시가 있는 조건과 없는 조건, AI 제작 음악과 인간 제작 음악은 같은 비교가 아닐 수 있으므로 연구 설계를 확인해야 합니다."
-  ];
-  if(chosen.some(t=>t.id==="emotion")) distinctions.push("감정적 공감·진정성은 선호에 관련될 수 있는 요인이지만, 모든 청취자에게 같은 영향을 준다고 단정하지 않습니다.");
-  if(chosen.some(t=>t.id==="experience")) distinctions.push("청취 의향, 실제 청취 행동, 음악 선호 평가는 서로 다른 지표이므로 구분합니다.");
-  if(chosen.some(t=>t.id==="concern")) distinctions.push("우려 인식이 곧 음악을 싫어한다는 뜻은 아니므로 선호 평가와 별도로 해석합니다.");
-  const result="연구 초점: 사람들의 AI 음악 선호도\\n분석 질문: “"+question.trim()+"”\\n\\n관련 공개 출처 "+relevant.length+"건을 주제 적합성 기준으로 추렸습니다. 주제별 출처 수는 "+counts.map(x=>x.label+" "+x.count+"건").join(" · ")+ "입니다. 이 집계는 자료의 주제 분포이며 선호율·참여자 비율·통계적 효과 크기가 아닙니다.\\n\\n자료별 보고 결과(근거)\\n"+evidence+"\\n\\n연구 관점에서의 해석\\n"+distinctions.map(x=>"• "+x).join("\\n")+"\\n\\n결론의 범위와 한계: 이 에이전트는 저장된 공개 출처의 메타데이터·요약·핵심 결과를 검색해 정리하는 연구 보조 도구입니다. 원문 전체를 자동 검증하거나 서로 다른 연구의 결과를 합산하지 않습니다. 공개 자료에 표시 여부 조건별 직접 수치가 없는 경우 선호도 차이를 수치로 만들어내지 않습니다. 각 원문에서 표본, 실험 조건, 선호 측정 방법을 확인해야 합니다.";
-  return {sources:relevant,result};
+  const relevant=ranked.slice(0,7).map(x=>x.source);
+  if(!relevant.length)return {sources:[],result:"관련 근거 자료를 찾지 못했습니다. ‘AI 음악 선호도’, ‘AI 활용 표시 여부’, ‘인간 제작 음악 비교’로 질문을 다시 입력해 주세요."};
+
+  // Separate the distinct outcome measures; do not pool unlike study measures.
+  const directPreference=records.filter(s=>has(fullText(s),["선호도"])&&has(s.finding,["/5","선호도","선호"]));
+  const disclosureEvidence=records.filter(s=>has(fullText(s),disclosureTerms)&&has(fullText(s),["선호","평가","label"]));
+  const willingness=records.filter(s=>has(fullText(s),["청취 의향","청취 욕구","listen","willingness","수용 의도"]));
+  const sampleEvidence=records.filter(s=>has(s.finding,["표본","명 설문","n="]));
+
+  const lines:string[]=[];
+  lines.push("연구 주제: AI 활용 표시 여부에 따른 사람들의 AI 음악 선호도");
+  lines.push("질문: "+question.trim());
+  lines.push("");
+  lines.push("1) 직접 보고된 음악 선호도 결과");
+  if(directPreference.length){
+    directPreference.slice(0,3).forEach(s=>lines.push("• "+s.publisher+" ("+s.year+") — "+s.finding+" | "+(s.sample||"표본 정보는 요약에서 확인되지 않음")+" | 출처: "+s.url));
+  }else lines.push("• 현재 저장된 요약에서는 직접적인 선호도 점수/비율이 확인되지 않았습니다.");
+  lines.push("");
+  lines.push("2) AI 활용 표시와 관련된 근거");
+  if(disclosureEvidence.length){
+    disclosureEvidence.slice(0,4).forEach(s=>lines.push("• "+s.publisher+" ("+s.year+") — "+s.finding+" | 출처: "+s.url));
+  }else lines.push("• 표시 조건별 선호도를 직접 비교한 결과가 저장 자료에서 확인되지 않았습니다.");
+  lines.push("");
+  lines.push("3) 선호와 구분해야 할 청취 의향·수용 지표");
+  if(willingness.length){
+    willingness.slice(0,4).forEach(s=>lines.push("• "+s.publisher+" ("+s.year+") — "+s.finding+" | 출처: "+s.url));
+  }else lines.push("• 관련 청취 의향/수용 지표가 저장 자료에서 확인되지 않았습니다.");
+  lines.push("");
+  lines.push("4) 연구 자료 해석");
+  lines.push("• 점수형 선호도, 청취 의향, AI 표시 정책 지지, 우려 응답은 서로 다른 측정값입니다. 한 개의 ‘AI 음악 선호율’로 합산할 수 없습니다.");
+  lines.push("• AI 활용 표시 유무의 효과를 확정하려면 동일한 음악·동일한 청취자 집단을 표시 조건만 바꾸어 비교한 연구 결과가 필요합니다.");
+  lines.push("• 현재 공개 자료 요약만으로는 표시 여부에 따른 통합 효과크기 또는 전체 대중의 선호 비율을 산출할 수 없습니다.");
+  lines.push("");
+  lines.push("5) 분석 한계");
+  lines.push("이 결과는 저장된 공개 논문·기관·설문 요약을 근거로 정리한 연구 보조 분석입니다. 원문 전체와 각 실험의 표본·통계적 유의성은 출처 링크에서 확인해야 하며, 자료에 없는 수치는 생성하지 않았습니다.");
+  return {sources:relevant,result:lines.join("\\n")};
 }
