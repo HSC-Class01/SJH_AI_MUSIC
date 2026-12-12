@@ -93,8 +93,8 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
   if(queryHasRisk&&risk.length)risk.slice(0,3).forEach(s=>lines.push(evidence(s)));
   if((!queryHasAcceptance||!acceptance.length)&&(!queryHasRisk||!risk.length))lines.push("관련 수용·거부 및 태도 자료가 확인되지 않았습니다.");
  }
- lines.push("","6. 관련 출처 우선순위");
- if(related.length)related.slice(0,5).forEach((s,i)=>lines.push((i+1)+". "+s.title+" — "+s.publisher+" ("+s.year+") | "+s.url));
+ lines.push("","6. 관련 출처 우선순위 (키워드 규칙 점수; 통계적 관련도 아님)");
+ if(ranked.length)ranked.slice(0,5).forEach((x,i)=>lines.push((i+1)+". "+x.source.title+" — "+x.source.publisher+" ("+x.source.year+") | 규칙 점수 "+x.score+" | "+x.source.url));
  else lines.push("질문과 키워드가 일치하는 근거가 없습니다. 질문 표현을 바꾸거나 공개 자료 목록에서 검색해 주세요.");
  lines.push("","7. 결론과 해석 경계",
  "• 선호도, 청취 의향, 표시 정책 지지, 수용 의도는 별개의 측정 변수이며 하나의 선호율로 합치지 않습니다.",
