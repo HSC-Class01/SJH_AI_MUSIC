@@ -1,7 +1,7 @@
 export type MusicSource = { title:string; type:string; year:string; publisher:string; tags:string; summary:string; finding:string; url:string; sample?:string; doi?:string };
 
 type Category = "preference" | "disclosure" | "intention" | "acceptance" | "attitude" | "awareness" | "metadata";
-const normalize=(value:string)=>value.toLocaleLowerCase().replace(/[\s·–—-]/g,"");
+const normalize=(value:string)=>value.toLocaleLowerCase().replace(/[\\s·–—-]/g,"");
 const sourceText=(s:MusicSource)=>[s.title,s.tags,s.summary,s.finding].join(" ");
 const includesAny=(text:string,terms:string[])=>terms.some(term=>normalize(text).includes(normalize(term)));
 const categoryTerms:Record<Category,string[]>={
@@ -30,18 +30,19 @@ function rank(question:string,s:MusicSource){
 const evidence=(s:MusicSource)=>"• "+s.publisher+" ("+s.year+") — "+s.finding+(s.sample?" | 표본/범위: "+s.sample:"")+" | 출처: "+s.url;
 function getNumericPreference(s:MusicSource){
  const text=s.finding;
- const match=text.match(/(?:선호도|선호(?: 점수)?)\s*(?:는|:)?\s*(\d+(?:\.\d+)?)\s*\/\s*5/i);
- const human=text.match(/(?:인간(?: 제작)? 음악(?:의)? 선호도|human music preference)\s*(?:는|:)?\s*(\d+(?:\.\d+)?)\s*\/\s*5/i);
+ const match=text.match(/(?:선호도|선호(?: 점수)?)\\s*(?:는|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*5/i);
+ const human=text.match(/(?:인간(?: 제작)? 음악(?:의)? 선호도|human music preference)\\s*(?:는|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*5/i);
  return match?{ai:Number(match[1]),human:human?Number(human[1]):null}:null;
 }
 export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  const q=question.trim();if(!q)return{sources:[],result:"분석할 질문을 입력해 주세요."};
  const ranked=records.map(source=>({source,score:rank(q,source),cats:categories(source)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
  const related=ranked.slice(0,7).map(x=>x.source);
- const preference=records.filter(s=>categories(s).includes("preference"));
+ const preference=records.filter(s=>categories(s).includes("preference")&&!categories(s).includes("metadata"));
  const disclosure=records.filter(s=>categories(s).includes("disclosure")&&!categories(s).includes("metadata"));
- const intention=records.filter(s=>categories(s).includes("intention"));
- const acceptance=records.filter(s=>categories(s).includes("acceptance"));
+ const intention=records.filter(s=>categories(s).includes("intention")&&!categories(s).includes("metadata"));
+ const acceptance=records.filter(s=>categories(s).includes("acceptance")&&!categories(s).includes("metadata"));
+ const risk=records.filter(s=>categories(s).includes("attitude")&&!categories(s).includes("metadata"));
  const scoreEvidence=preference.map(s=>({source:s,parsed:getNumericPreference(s)})).filter(x=>x.parsed);
  const lines=[
  "AI 음악 선호도 분석 리포트",
@@ -57,23 +58,34 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
   if(paired.length)paired.forEach(x=>lines.push("같은 레코드에 기재된 점수 차이(AI−인간): "+((x.parsed!.ai-x.parsed!.human!).toFixed(2))+"점 / 5점 척도. 이는 해당 연구 보고값이며, 연구 간 통합 평균이 아닙니다."));
   else lines.push("현재 기록에서 AI 음악과 인간 음악의 점수가 한 연구 안에서 함께 확인되는 자료는 제한적입니다.");
  }else lines.push("","2. 직접적인 점수형 선호 근거","등록 자료에서 자동 추출 가능한 비교 점수를 확인하지 못했습니다. 선호도 수치를 임의로 계산하거나 만들어내지 않았습니다.");
- lines.push("","3. AI 제작 표시·출처 공개와 평가");
- if(disclosure.length)disclosure.slice(0,5).forEach(s=>lines.push(evidence(s)));
- else lines.push("표시 조건을 직접 다룬 결과가 등록 자료에서 확인되지 않았습니다.");
- lines.push("","4. 청취 의향 (선호 점수와 다른 변수)");
- if(intention.length)intention.slice(0,4).forEach(s=>lines.push(evidence(s)));else lines.push("관련 청취 의향 결과가 확인되지 않았습니다.");
- lines.push("","5. 수용·거부 및 태도");
- if(acceptance.length)acceptance.slice(0,4).forEach(s=>lines.push(evidence(s)));
- const risk=records.filter(s=>categories(s).includes("attitude"));if(risk.length)risk.slice(0,3).forEach(s=>lines.push(evidence(s)));
- if(!acceptance.length&&!risk.length)lines.push("관련 수용·거부 및 태도 자료가 확인되지 않았습니다.");
- lines.push("","6. 결론과 해석 경계",
+ const queryHasDisclosure=/표시|공개|label/i.test(q);
+ const queryHasIntention=/청취|듣|의향/i.test(q);
+ const queryHasAcceptance=/수용|거부|회피/i.test(q);
+ const queryHasRisk=/위험|태도|불편/i.test(q);
+ if(queryHasDisclosure){
+  lines.push("","3. AI 제작 표시·출처 공개와 평가");
+  if(disclosure.length)disclosure.slice(0,5).forEach(s=>lines.push(evidence(s)));
+  else lines.push("표시 조건을 직접 다룬 결과가 등록 자료에서 확인되지 않았습니다.");
+ }
+ if(queryHasIntention){
+  lines.push("","4. 청취 의향 (선호 점수와 다른 변수)");
+  if(intention.length)intention.slice(0,4).forEach(s=>lines.push(evidence(s)));else lines.push("관련 청취 의향 결과가 확인되지 않았습니다.");
+ }
+ if(queryHasAcceptance||queryHasRisk){
+  lines.push("","5. 수용·거부 및 태도");
+  if(queryHasAcceptance&&acceptance.length)acceptance.slice(0,4).forEach(s=>lines.push(evidence(s)));
+  if(queryHasRisk&&risk.length)risk.slice(0,3).forEach(s=>lines.push(evidence(s)));
+  if((!queryHasAcceptance||!acceptance.length)&&(!queryHasRisk||!risk.length))lines.push("관련 수용·거부 및 태도 자료가 확인되지 않았습니다.");
+ }
+ lines.push("","6. 관련 출처 우선순위");
+ if(related.length)related.slice(0,5).forEach((s,i)=>lines.push((i+1)+". "+s.title+" — "+s.publisher+" ("+s.year+") | "+s.url));
+ else lines.push("질문과 키워드가 일치하는 근거가 없습니다. 질문 표현을 바꾸거나 공개 자료 목록에서 검색해 주세요.");
+ lines.push("","7. 결론과 해석 경계",
  "• 선호도, 청취 의향, 표시 정책 지지, 수용 의도는 별개의 측정 변수이며 하나의 선호율로 합치지 않습니다.",
  "• AI 제작 표시의 효과를 엄밀히 판단하려면 동일한 음악과 조건에서 출처 표시만 달리한 통제 실험 근거가 중요합니다.",
  "• 공개 연구의 표본·국가·장르·척도가 서로 다르므로 결과를 전체 인구에 일반화하거나 서로 다른 수치를 단순 평균하지 않습니다.",
  "• 초록·메타데이터만 있는 레코드는 구체적 통계의 근거로 사용하지 않습니다.",
- "• 본 기능은 GitHub Pages에서 동작하는 저장 자료 기반 검색·분류·근거 종합 모듈입니다. 실시간 뉴스 수집이나 외부 생성형 AI API 호출을 하는 것은 아닙니다.",
- "",
- "관련 자료 링크는 화면의 공개 자료 목록에서 확인할 수 있습니다."
+ "• 이 에이전트는 GitHub Pages에서 실행되는 저장 자료 기반 검색·분류·근거 종합 모듈입니다. 실시간 뉴스 수집이나 외부 생성형 AI API 호출은 아직 하지 않습니다."
  );
- return{sources:related,result:lines.join("\n")};
+ return{sources:related,result:lines.join("\\n")};
 }
