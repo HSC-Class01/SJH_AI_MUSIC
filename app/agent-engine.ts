@@ -1,7 +1,7 @@
 export type MusicSource = { title:string; type:string; year:string; publisher:string; tags:string; summary:string; finding:string; url:string; sample?:string; doi?:string };
 
 type Category = "preference" | "disclosure" | "intention" | "acceptance" | "attitude" | "awareness" | "metadata";
-const normalize=(value:string)=>value.toLocaleLowerCase().replace(/[\\s·–—-]/g,"");
+const normalize=(value:string)=>value.toLocaleLowerCase().replace(/[\s·–—-]/g,"");
 const sourceText=(s:MusicSource)=>[s.title,s.tags,s.summary,s.finding].join(" ");
 const includesAny=(text:string,terms:string[])=>terms.some(term=>normalize(text).includes(normalize(term)));
 const categoryTerms:Record<Category,string[]>={
@@ -30,8 +30,8 @@ function rank(question:string,s:MusicSource){
 const evidence=(s:MusicSource)=>"• "+s.publisher+" ("+s.year+") — "+s.finding+(s.sample?" | 표본/범위: "+s.sample:"")+" | 출처: "+s.url;
 function getNumericPreference(s:MusicSource){
  const text=s.finding;
- const match=text.match(/(?:선호도|선호(?: 점수)?)\\s*(?:는|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*5/i);
- const human=text.match(/(?:인간(?: 제작)? 음악(?:의)? 선호도|human music preference)\\s*(?:는|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*5/i);
+ const match=text.match(/(?:선호도|선호(?: 점수)?)\s*(?:는|:)?\s*(\d+(?:\.\d+)?)\s*\/\s*5/i);
+ const human=text.match(/(?:인간(?: 제작)? 음악(?:의)? 선호도|human music preference)\s*(?:는|:)?\s*(\d+(?:\.\d+)?)\s*\/\s*5/i);
  return match?{ai:Number(match[1]),human:human?Number(human[1]):null}:null;
 }
 export function analyzeMusicQuestion(question:string,records:MusicSource[]){
@@ -75,5 +75,5 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  "",
  "관련 자료 링크는 화면의 공개 자료 목록에서 확인할 수 있습니다."
  );
- return{sources:related,result:lines.join("\\n")};
+ return{sources:related,result:lines.join("\n")};
 }
