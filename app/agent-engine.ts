@@ -40,7 +40,7 @@ function getNumericPreference(s:MusicSource){
 }
 export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  const q=question.trim();if(!q)return{sources:[],result:"분석할 질문을 입력해 주세요."};
- const ranked=records.map(source=>({source,score:rank(q,source),cats:categories(source)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ const ranked=records.map(source=>({source,score:rank(q,source),cats:categories(source)})).filter(x=>x.score>0&&!x.cats.includes("metadata")).sort((a,b)=>b.score-a.score);
  const related=ranked.slice(0,7).map(x=>x.source);
  const preference=records.filter(s=>categories(s).includes("preference")&&!categories(s).includes("metadata"));
  const disclosure=records.filter(s=>categories(s).includes("disclosure")&&!categories(s).includes("metadata"));
