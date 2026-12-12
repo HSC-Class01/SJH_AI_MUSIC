@@ -103,3 +103,5 @@ ${JSON.stringify(sources)}`;
     }
   },
 };
+
+// Ensure the Git-connected Cloudflare Worker deployment is triggered from main.
