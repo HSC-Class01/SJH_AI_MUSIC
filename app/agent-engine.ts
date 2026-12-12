@@ -105,6 +105,6 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  "• 이 에이전트는 GitHub Pages에서 실행되는 저장 자료 기반 검색·분류·근거 종합 모듈입니다. 실시간 뉴스 수집이나 외부 생성형 AI API 호출은 아직 하지 않습니다."
  );
  let sectionNumber=0;
- const numberedLines=lines.map(line=>line.replace(/^\\d+\\.\\s+/,match=>{sectionNumber+=1;return sectionNumber+". ";}));
+ const numberedLines=lines.map(line=>line.replace(/^\d+\.\s+/,match=>{sectionNumber+=1;return sectionNumber+". ";}));
  return{sources:related,result:numberedLines.join("\n")};
 }
