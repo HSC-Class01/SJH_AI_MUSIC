@@ -44,11 +44,23 @@ export function analyzeMusicQuestion(question:string,records:MusicSource[]){
  const acceptance=records.filter(s=>categories(s).includes("acceptance")&&!categories(s).includes("metadata"));
  const risk=records.filter(s=>categories(s).includes("attitude")&&!categories(s).includes("metadata"));
  const scoreEvidence=preference.map(s=>({source:s,parsed:getNumericPreference(s)})).filter(x=>x.parsed);
+ const queryPreference=/선호|좋아|평가|비교/i.test(q);
+ const queryDisclosure=/표시|공개|label/i.test(q);
+ const queryListening=/청취|듣|의향/i.test(q);
  const lines=[
  "AI 음악 선호도 분석 리포트",
  "질문: "+q,
  "",
- "1. 질문과 관련된 자료 범위",
+ "1. 질문 맞춤 핵심 요약",
+ queryPreference&&scoreEvidence.length
+  ? "직접 점수 근거가 포함된 자료 "+scoreEvidence.length+"건을 확인했습니다. 아래 인용 점수는 각 연구의 보고값이며, 전체 대중의 통합 선호율을 뜻하지 않습니다."
+  : queryDisclosure&&disclosure.length
+  ? "AI 제작 표시와 평가를 다룬 자료 "+disclosure.length+"건을 확인했습니다. 표시 효과는 연구 조건에 따라 해석해야 하며, 정책 지지 응답을 음악 선호도 점수로 간주하지 않습니다."
+  : queryListening&&intention.length
+  ? "청취 의향을 다룬 자료 "+intention.length+"건을 확인했습니다. 한 번 들어볼 의향은 실제 선호 점수나 반복 청취 행동과 동일하지 않습니다."
+  : "질문과 관련된 출처를 우선 검색하고, 확인된 자료의 결과와 해석 한계를 함께 제시합니다. 자료에 없는 결과는 추정하지 않습니다.",
+ "",
+ "2. 질문과 관련된 자료 범위",
  "저장된 공개 문헌·기관 조사 레코드 "+records.length+"건을 검색했습니다. 질문 관련 근거 "+related.length+"건을 우선 정렬했습니다."
  ];
  if(scoreEvidence.length){
