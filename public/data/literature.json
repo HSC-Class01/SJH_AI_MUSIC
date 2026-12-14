@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-12-07T12:16:25+00:00",
+  "updatedAt": "2026-12-14T18:04:56+00:00",
   "source": "Crossref REST API",
   "records": [
+    {
+      "title": "Processing of Vocal Music Using Artificial Intelligence: Unveiling Creative Potential and Shaping Listener Perception",
+      "type": "연구논문",
+      "year": "2026",
+      "publisher": "Perceptual and Motor Skills · Crossref",
+      "tags": "자동수집,공개 문헌,AI 음악",
+      "summary": "Crossref 공개 서지 메타데이터. 저자: Ning Wang, Zhenyao Cai. 초록은 공개된 경우에만 표시합니다.",
+      "finding": "공개 초록(연구 결과의 독립 검증이나 수치 추출 아님): Technological transformations occurring at the intersection of artificial intelligence and vocal music necessitate an epistemological reevaluation of both perceptual mechanisms and creative capacities. The integration of artificial intelligence with vocal music compels a reconsideration of perceptual mechanisms and creative potential. While prior research has focused primarily on the technical accuracy of AI systems, their influence on perception and broader cultural implications has remained largely unexplored. The present study addresses this research gap. This study quantitatively assesses ",
+      "url": "https://doi.org/10.1177/00315125251407932",
+      "sample": "Crossref 서지 메타데이터 자동수집; 표본 수는 원문 확인 전 미기재",
+      "doi": "10.1177/00315125251407932"
+    },
     {
       "title": "From perceptual rule transformation to listener attribution judgments: a blind-listening experiment on AI-generated, human–AI collaborative, and human-composed music",
       "type": "연구논문",
